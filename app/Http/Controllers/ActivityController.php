@@ -78,6 +78,7 @@ class ActivityController extends Controller
 
     public function create(ActivityRequest $request, User $user)
     {
+        abort_unless($user->id == auth()->id(), 403);
         $activities = new Activity;
         $activities->user_id = $user->id;
         $activities->title = $request->input('title');
@@ -102,6 +103,7 @@ class ActivityController extends Controller
      */
     public function show(Activity $activity)
     {
+        abort_unless($activity->user_id == auth()->id(), 403);
         // $activity = Activity::where('id', '=', $activity->id)->get();
         $data = [
             'activity' => $activity,
@@ -129,6 +131,7 @@ class ActivityController extends Controller
      */
     public function update(ActivityRequest $request, Activity $activity)
     {
+        abort_unless($activity->user_id == auth()->id(), 403);
         $actAttr['title'] = $request->input('title');
         $actAttr['color'] = $request->input('color');
         $actAttr['started_at'] = $request->input('st_date') . " " . $request->input('st_time');
@@ -147,6 +150,7 @@ class ActivityController extends Controller
      */
     public function destroy(Activity $activity)
     {
+        abort_unless($activity->user_id == auth()->id(), 403);
         $activity->delete();
         return redirect('calendar');
     }
